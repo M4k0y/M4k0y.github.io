@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Álvaro Guevara — Web Developer</title>
+<meta name="description" content="Landing pages and custom web calculators for small businesses. Self-taught developer from Vigo, Spain, building in public.">
+<style>
+:root{--bg:#0b0f17;--card:#121826;--line:#223049;--text:#e8edf5;--mute:#93a1b8;--accent:#4f9cff;--ok:#2ecc71}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;background:rgba(11,15,23,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:18px;align-items:center;height:56px}
+nav b{margin-right:auto}
+nav a{color:var(--mute);font-size:14px}
+.hero{padding:72px 0 40px}
+.hero h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:0 0 14px;letter-spacing:-1px}
+.hero p{color:var(--mute);max-width:620px;font-size:18px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;margin:8px 10px 0 0}
+.btn.p{background:var(--accent);color:#06101f}
+.btn.s{border:1px solid var(--line);color:var(--text)}
+section{padding:36px 0}
+h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card img{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:12px}
+.tags span{display:inline-block;background:#0f1a2e;border:1px solid var(--line);border-radius:999px;padding:3px 12px;margin:0 6px 8px 0;font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px}
+.track{display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin:10px 0}
+.track i{aspect-ratio:1;border-radius:3px;background:#16233a;display:block}
+.track i.on{background:var(--ok)}
+.legend{font-size:13px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:14px;margin-top:30px}
+</style></head><body>
+<nav><div class="wrap"><b>Álvaro Guevara</b><a href="#services">Services</a><a href="#work">Work</a><a href="#learning">Learning</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>I build landing pages and web calculators for small businesses.</h1>
+<p>Self-taught developer from Vigo, Spain. I focus on clear scope, mobile-friendly design and clean source files. AI-assisted workflow, reviewed and tested by me.</p>
+<a class="btn p" href="#contact">Work with me</a><a class="btn s" href="#work">See demos</a>
+</div></header>
+
+<section id="services"><div class="wrap"><h2>Services</h2>
+<div class="grid">
+<div class="card"><h3>Landing pages</h3><p>Responsive page, contact link, mobile menu, FAQ and section navigation, plus a handover guide.</p></div>
+<div class="card"><h3>Quote calculators</h3><p>Browser-based calculator built on your pricing rules, with validation, itemized result and reset.</p></div>
+<div class="card"><h3>Video &amp; audio help</h3><p>Short vertical edits and basic audio cleanup, from a background in music production.</p></div>
+</div></div></section>
+
+<section id="work"><div class="wrap"><h2>Work</h2>
+<p class="note">These are original demos for a fictional business (Bruma). They are not client projects.</p>
+<div class="grid">
+<div class="card"><img src="assets/landing-01-portada.png" alt="Bruma landing page demo"><h3>Landing page demo</h3><p>Responsive static site for a fictional cleaning business.</p><p style="margin-top:10px"><a href="bruma/index.html">Open live demo →</a></p></div>
+<div class="card"><img src="assets/cotizador-01-portada.png" alt="Bruma quote calculator demo"><h3>Quote calculator demo</h3><p>Area, service type, bathrooms and oven extra, with validation and breakdown.</p><p style="margin-top:10px"><a href="bruma/cotizador.html">Open live demo →</a></p></div>
+</div></div></section>
+
+<section><div class="wrap"><h2>Skills</h2><div class="tags">
+<span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive design</span><span>Linux (Ubuntu, Kali)</span><span>Cybersecurity fundamentals</span><span>AI-assisted development</span><span>Premiere Pro</span><span>DaVinci Resolve</span><span>ffmpeg</span><span>FL Studio</span>
+</div><p class="note">About 2 years of self-taught programming, Linux and cybersecurity fundamentals.</p></div></section>
+
+<section id="learning"><div class="wrap"><h2>Building in public</h2>
+<p class="note">I'm learning programming and AI step by step and tracking it here. Each square is one day I worked on it. Edit <code>learning.js</code> to update.</p>
+<div class="track" id="track" aria-label="Learning tracker"></div>
+<div class="legend">Green = studied or built that day. Dark = not yet.</div>
+</div></section>
+
+<section id="contact"><div class="wrap"><h2>Contact</h2>
+<div class="card"><p>Send me your content or pricing rules and I'll tell you what's realistic.</p>
+<p style="margin-top:10px"><a href="mailto:m4k0yzzz@gmail.com">m4k0yzzz@gmail.com</a> · Fiverr: alvaroguevara3 · GitHub: <a href="#">add your link</a></p></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Álvaro Guevara · Demos are fictional · No sales or results are promised.</div></footer>
+<script src="learning.js"></script>
+<script>
+(function(){var t=document.getElementById('track'),d=(window.LEARNING_DAYS||[]),n=182,s=new Date();s.setDate(s.getDate()-(n-1));
+for(var i=0;i<n;i++){var x=new Date(s);x.setDate(s.getDate()+i);var k=x.toISOString().slice(0,10);var e=document.createElement('i');if(d.indexOf(k)>-1)e.className='on';e.title=k;t.appendChild(e);}})();
+</script>
+</body></html>
