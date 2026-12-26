@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Desk</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>Support Desk</h1>
+  <p>Drafts replies from company documents. A person approves every message.</p>
+  <p id="banner" class="banner" hidden></p>
+</header>
+<main>
+  <form id="new">
+    <label for="message">New customer message</label>
+    <textarea id="message" maxlength="2000" required minlength="3" rows="3" placeholder="How long does delivery to the UK take?"></textarea>
+    <button>Draft a reply</button>
+  </form>
+  <p id="error" role="alert"></p>
+  <div class="columns">
+    <ul id="list" aria-label="Requests"></ul>
+    <section id="detail" aria-live="polite"></section>
+  </div>
+</main>
+<footer>Brightkettle is an invented company. Built with AI assistance.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
