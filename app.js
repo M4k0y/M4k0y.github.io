@@ -102,10 +102,7 @@ function fit(f){const w=+f.dataset.w,h=+f.dataset.h,k=f.clientWidth/w;f.style.he
 function live(f,src,title){const i=el('iframe');i.title=title;i.src=src;f.replaceChildren(i);fit(f)}
 document.querySelectorAll('.frame').forEach(f=>fits.observe(f));
 document.querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>live(b.parentNode,b.dataset.src,b.dataset.title));
-{const P=[['Background noise','gate','The gate turns the sound down between phrases.'],['Wrong notes','pitch','The plugin finds the note being sung and moves it to the nearest note in the chosen scale.'],['Tone','eq','Drag the points on the graph to change the bass, the middle or the brightness.'],['Uneven volume','comp','The compressor brings loud and quiet words closer together.'],['Set it for me','analyze','The plugin measures the voice and adjusts the controls. Let it run for five seconds, then press Finish and apply.']];
-const f=$('#pf');let on=2,seen=false;const tell=()=>{const i=f.querySelector('iframe');if(i)i.contentWindow.postMessage({mod:P[on][1]},'*')};
-choose('#plugs',P.map(p=>p[0]),i=>{on=i;$('#pt').textContent=P[i][2];tell()},2);
-new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;live(f,'live/cromosoma/index.html','Cromosoma plugin screen')}},{root:deck,threshold:.5}).observe($('#plugins'))}
+
 
 // Security agent sketch
 {const T=[['logs','Read logs and emails',2],['ticket','Open a ticket',2],['lock','Lock an account',1],['mfa','Turn off two-step login',0]],O=['Off','Ask me','Allowed'];let P={},run=0;const L=$('#log'),box=$('#perms');

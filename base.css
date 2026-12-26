@@ -1,0 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400&display=swap");
+:root{--g:#00a862;--gd:#00734a;--ink:#0b0b10;--mist:#eafaf2;--deep:#07130d;--ln:#cfd8d3;--mu:#4c5551}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px}body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,72px);max-width:14ch}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:22px}
+p{margin:12px 0 0;max-width:68ch}a{color:var(--gd);text-underline-offset:3px}img{display:block;max-width:100%;height:auto}
+.in{max-width:1160px;margin:auto;padding-left:max(20px,3vw);padding-right:max(20px,3vw)}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ln)}header .in{display:flex;align-items:center;gap:22px;min-height:62px}
+header a{color:inherit;text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline}.me{font:600 17px "Space Grotesk",sans-serif;margin-right:auto}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;font:600 16px Inter,system-ui,sans-serif;min-height:46px;padding:9px 20px;border:1.5px solid var(--ink);border-radius:8px;background:none;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.go,button.go{background:var(--g);border-color:var(--g)}.btn:hover,button:hover{border-color:var(--gd)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffb000;outline-offset:2px}code,pre{font-family:"JetBrains Mono",Menlo,monospace;font-size:.92em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
