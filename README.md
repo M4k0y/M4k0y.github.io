@@ -1,12 +1,9 @@
-# Web de Álvaro Guevara
+# m4k0y.github.io
 
-Sitio estático. Abre `index.html` o publícalo gratis con GitHub Pages.
+My portfolio: AI agents, automation and security. Open it at https://m4k0y.github.io
 
-## Publicar con GitHub Pages
-1. Crea un repositorio público `alvaroguevara-web` en tu cuenta de GitHub.
-2. Sube esta carpeta.
-3. Settings → Pages → Branch `main` / root.
-4. Pega la URL pública en tu perfil de Fiverr.
+A static site with no build step. `live/` holds the demos you can use inside the pages, and `bruma/` holds two older demos for a fictional business.
 
-## Actualizar el tracker
-Añade la fecha (AAAA-MM-DD) en `learning.js` los días que hayas estudiado o construido algo. Solo días reales.
+`live/cromosoma/juce.js` is part of the JUCE framework, under its own license.
+
+Built with help from Claude.
