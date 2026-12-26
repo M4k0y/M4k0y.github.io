@@ -1,6 +1,7 @@
 // window.DEMO_DATA is set only in the static demo; then nothing is fetched from a server.
 const demo = window.DEMO_DATA;
 const $ = (id) => document.getElementById(id);
+const edits = new Map();
 let items = [], selected = null;
 
 function el(tag, text, className) {
@@ -43,7 +44,7 @@ function renderList() {
     button.setAttribute("aria-current", item.id === selected);
     button.append(el("span", item.message),
       el("small", `#${item.id} · ${item.topic} · ${item.status}${item.refused ? " · no answer" : ""}`, "meta"));
-    button.onclick = () => { selected = item.id; render(); };
+    button.onclick = () => { selected = item.id; show(); render(); };
     const row = el("li");
     row.append(button);
     return row;
@@ -60,12 +61,17 @@ function renderDetail() {
   parts.push(el("blockquote", item.message));
 
   const pending = item.status === "pending" || item.status === "approved";
-  const label = el("label", pending ? "Reply (edit before approving)" : "Reply");
+  const label = el("label", item.status === "pending" ? "Reply (edit before approving)" : "Reply");
   label.htmlFor = "reply";
   const reply = el("textarea");
   reply.id = "reply";
   reply.rows = 6;
   reply.value = item.refused && item.status === "pending" ? "" : item.reply;
+  if (item.status === "pending") {
+    reply.value = edits.get(item.id) ?? reply.value;
+    reply.maxLength = 4000;
+    reply.oninput = () => edits.set(item.id, reply.value);
+  }
   reply.placeholder = item.refused ? "No answer in the documents. Write the reply yourself." : "";
   reply.disabled = item.status !== "pending";
   parts.push(label, reply);
@@ -80,10 +86,16 @@ function renderDetail() {
       const button = el("button", text, className);
       button.type = "button";
       button.onclick = async () => {
+        if (action === "approve" && item.status === "pending" && !reply.value.trim()) {
+          show(new Error("Write a reply before approving."));
+          reply.focus();
+          return;
+        }
         button.disabled = true;
         try {
           const edited = reply.value.trim() && reply.value !== item.draft ? reply.value.trim() : null;
           await api(`/${item.id}/${action}`, action === "approve" ? { reply: item.status === "pending" ? edited : null } : {});
+          edits.delete(item.id);
           show();
           await load();
         } catch (error) { show(error); button.disabled = false; }
@@ -103,6 +115,9 @@ async function load() {
   try {
     items = await api("");
     if (!items.some((i) => i.id === selected)) selected = items[0]?.id ?? null;
+    for (const id of edits.keys()) {
+      if (!items.some(i => i.id === id && i.status === "pending")) edits.delete(id);
+    }
     render();
   } catch (error) { show(error); }
 }
