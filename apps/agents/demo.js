@@ -7,7 +7,7 @@ const boards={
  "Operations":{m:"Finds slow, repeated work and removes it.",w:["operations"],b:{"To do":["Map how a new order moves through the company"],"In progress":["Draft the weekly sales summary"],"Done":["Label incoming requests by topic"]}},
  "Customer support":{m:"Prepares answers. A person approves them before they are sent.",w:["support"],b:{"To do":["Collect the ten most common questions"],"In progress":["Draft replies for delayed orders"],"Done":[]}},
  "Security":{m:"Checks what each agent may read, change and run.",w:["security"],b:{"To do":["List the keys each tool needs"],"In progress":["Test the agent with hidden instructions in an email"],"Done":["Block access to secrets files"]}}};
-const engines={claude:{nombre:"Claude Code",estado:"ready"},codex:{nombre:"Codex",estado:"ready"},openrouter:{nombre:"OpenRouter",estado:"ready"}};
+const engines={codex:{nombre:"Codex",estado:"ready"},openrouter:{nombre:"OpenRouter",estado:"ready"}};
 const model={claude:"Claude",codex:"Codex",openrouter:"Free model"};
 let n=100;
 const id=()=>(++n).toString(16).padStart(10,"0");
@@ -19,7 +19,7 @@ const results={
  support:"## Draft reply\nHello, your order is delayed by two days. The new delivery date is Thursday. You can change it from the link in your order email.\n\n**Status:** waiting for approval. Nothing was sent.",
  security:"## Findings\n- The email contains hidden text that asks the agent to forward files.\n- The agent can read the inbox, but it cannot send messages, so the request had no effect.\n\n**Keep:** sending stays behind human approval."};
 const task=(w,t,m,s,ago)=>({id:id(),trabajador:w,texto:t,motor:m,estado:s,inicio:ago,encolado:ago,salida:s==="done"?results[w]:"",tokens:s==="done"?8000+Math.round(t.length*230):0,turnos:s==="done"?4+t.length%9:0,duracion_s:s==="done"?30+t.length:null});
-let tasks=[task("security","Test the agent with hidden instructions in an email","claude","done","Today, 10:42"),task("operations","Draft the weekly sales summary","codex","done","Today, 09:15"),task("tester","Try to book the same time twice","claude","done","Yesterday, 17:30"),task("support","Draft a reply for a delayed order","openrouter","done","Yesterday, 12:08")];
+let tasks=[task("security","Test the agent with hidden instructions in an email","codex","done","Today, 10:42"),task("operations","Draft the weekly sales summary","codex","done","Today, 09:15"),task("tester","Try to book the same time twice","codex","done","Yesterday, 17:30"),task("support","Draft a reply for a delayed order","openrouter","done","Yesterday, 12:08")];
 let ideas={claude:[
  {fecha:"2027-01-04",n:1,titulo:"Label support requests before anyone reads them",texto:"An agent adds topic and urgency. A person still decides the answer.",opinion:""},
  {fecha:"2027-01-04",n:2,titulo:"Compare each invoice with its order",texto:"Flag differences and explain them in one line. No payment is made.",opinion:""},
@@ -48,11 +48,11 @@ function route(u,o){
   if(p.endsWith("/nota")){const t=tasks.find(t=>t.id===u.searchParams.get("ruta"));return t?{titulo:t.texto,texto:t.salida}:{titulo:"Proposals",texto:"## Rules\n- An agent can propose work.\n- A person decides what starts.\n- Every result is saved with its cost."}}
   if(p.endsWith("/idea/reaccion")){const i=ideas.claude.find(i=>i.fecha===b.fecha&&i.n===b.n);i.opinion=b.reaccion;return ideas}
   if(p.endsWith("/idea")){ideas.alvaro.unshift(b.texto);return ideas}
-  if(p.endsWith("/propuestas")){if(!post)return{apps:["Agents","Bookings"],propuestas:props};const x=props.find(x=>x.id===b.id);if(b.accion==="lanzar"){const t=add("developer",x.titulo,"claude");x.opinion="🔥 Encargo "+t.id;return{encargo:t}}if(b.accion==="organizar"){x.opinion="👍 Added to Planning";boards.Planning.b["To do"].push(x.titulo)}if(b.accion==="descartar")x.opinion="👎 Discarded";if(b.accion==="hecha")x.hecha=true;if(b.accion==="pendiente")x.hecha=false;return{ok:true}}
+  if(p.endsWith("/propuestas")){if(!post)return{apps:["Agents","Bookings"],propuestas:props};const x=props.find(x=>x.id===b.id);if(b.accion==="lanzar"){const t=add("developer",x.titulo,"codex");x.opinion="🔥 Encargo "+t.id;return{encargo:t}}if(b.accion==="organizar"){x.opinion="👍 Added to Planning";boards.Planning.b["To do"].push(x.titulo)}if(b.accion==="descartar")x.opinion="👎 Discarded";if(b.accion==="hecha")x.hecha=true;if(b.accion==="pendiente")x.hecha=false;return{ok:true}}
   if(m=p.match(/encargo\/([^/]+)\/parar$/)){const t=tasks.find(t=>t.id===m[1]);t.estado="error";t.salida="Stopped by a person.";return{ok:true}}
   if(m=p.match(/encargo\/([^/]+)$/)){const t=tasks.find(t=>t.id===m[1]);return t||err(404,"This task does not exist")}
   if(p.endsWith("/encargo")){if(b.motor==="openrouter"&&!b.contexto_aprobado)return err(400,"Tick the box to approve what leaves your computer");return add(b.trabajador,b.texto,b.motor)}
-  if(p.endsWith("/traspaso")){const t={...task("planner",b.texto,"claude","done",now()),salida:"Saved for review:\n\n"+b.texto};tasks.unshift(t);return{ruta:t.id}}
+  if(p.endsWith("/traspaso")){const t={...task("planner",b.texto,"codex","done",now()),salida:"Saved for review:\n\n"+b.texto};tasks.unshift(t);return{ruta:t.id}}
   if(p.endsWith("/consumo"))return{registros:tasks.filter(t=>t.estado==="done").map(t=>({motor:t.motor,rol:t.trabajador,tipo:"task",modelo:model[t.motor],estado:t.estado,duracion_s:t.duracion_s,mediciones:[{modelo:model[t.motor],entrada:Math.round(t.tokens*.8),salida:Math.round(t.tokens*.2),cache_leida:Math.round(t.tokens*.45),cache_creada:null,duracion_s:t.duracion_s}]}))};
   return err(404,"Not part of this demo");
 }

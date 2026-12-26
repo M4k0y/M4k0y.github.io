@@ -397,7 +397,7 @@ function resumen(m){
 }
 const fmtk=n=>n>=1e6?(n/1e6).toFixed(1).replace(".",",")+" M":n>=1e3?Math.round(n/1e3)+" k":String(n);
 const pill=e=>e.estado==="running"?`<span class="pill run">Running</span>`:e.estado==="queued"?`<span class="pill">Queued</span>`:e.estado==="done"?`<span class="pill ok">Done</span>`:`<span class="pill err">Error</span>`;
-const tarjEnc=e=>`<div class="card click" onclick="verEnc('${e.id}')"><div class="row" style="justify-content:space-between"><span class="chip ac">${esc(e.trabajador)} · ${esc(S.motores[e.motor]?.nombre || "Claude Code")}</span>${pill(e)}</div><p class="small" style="margin:10px 0 6px">${esc(e.texto.length>140?e.texto.slice(0,140)+"…":e.texto)}</p><span class="small muted">${esc(e.inicio)}${e.fin?" → "+esc(e.fin):""}${e.tokens?" · "+fmtk(e.tokens)+" tokens":""}</span></div>`;
+const tarjEnc=e=>`<div class="card click" onclick="verEnc('${e.id}')"><div class="row" style="justify-content:space-between"><span class="chip ac">${esc(e.trabajador)} · ${esc(S.motores[e.motor]?.nombre || "Codex")}</span>${pill(e)}</div><p class="small" style="margin:10px 0 6px">${esc(e.texto.length>140?e.texto.slice(0,140)+"…":e.texto)}</p><span class="small muted">${esc(e.inicio)}${e.fin?" → "+esc(e.fin):""}${e.tokens?" · "+fmtk(e.tokens)+" tokens":""}</span></div>`;
 async function dpto(m,n){
   let d;try{d=await api("/api/sede/dpto/"+encodeURIComponent(n))}catch(e){m.innerHTML=`<div class="card">${esc(e.message)}</div>`;return}
   const sig={"To do":"In progress","In progress":"Done"};
